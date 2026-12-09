@@ -12,7 +12,16 @@
 
             return GetPermutations(list, length - 1)
                 .SelectMany(t => list.Where(e => !t.Contains(e)),
-                    (t1, t2) => t1.Concat(new T[] { t2 }));
+                    (t1, t2) => t1.Concat([t2]));
+        }
+
+        public static IEnumerable<IEnumerable<T>> GetPermutationsWithReplacement<T>(this IEnumerable<T> list, int length)
+        {
+            if (length == 1)
+                return list.Select(t => new[] { t });
+
+            return GetPermutationsWithReplacement(list, length - 1)
+                .SelectMany(t => list, (t1, t2) => t1.Concat([t2]).ToArray());
         }
 
         // Source - https://stackoverflow.com/a
@@ -48,7 +57,7 @@
                 }
                 else
                 {
-                    foreach (var result in GetCombinations<T>(list.Skip(i + 1), length - 1))
+                    foreach (var result in GetCombinations(list.Skip(i + 1), length - 1))
                     {
                         yield return new T[] { item }.Concat(result);
                     }
