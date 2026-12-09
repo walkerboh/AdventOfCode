@@ -1,4 +1,4 @@
-﻿namespace Utilities;
+﻿namespace AdventOfCodeHelpers.Utilities;
 
 public class Grid<T>
 {

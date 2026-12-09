@@ -13,7 +13,6 @@
 
   <ItemGroup>
     <ProjectReference Include="..\AdventOfCodeHelpers\AdventOfCodeHelpers.csproj" />
-    <ProjectReference Include="..\Utilities\Utilities.csproj" />
   </ItemGroup>
 
   <ItemGroup>

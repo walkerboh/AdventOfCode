@@ -1,4 +1,4 @@
-﻿using Utilities;
+﻿using AdventOfCodeHelpers.Utilities;
 
 namespace AdventOfCode2026
 {
